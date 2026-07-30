@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capire le Donne — La verità che nessuno ti ha mai detto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#C1272D;
+    --red-dark:#8E1C21;
+    --black:#141414;
+    --cream:#F6F2EC;
+    --grey:#5A5650;
+    --line:#E4DED3;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--black);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bebas Neue',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:0.95;
+    margin:0;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--black);
+    color:var(--white);
+    padding:72px 0 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background-image: repeating-linear-gradient(115deg, rgba(193,39,45,0.06) 0 2px, transparent 2px 90px);
+    pointer-events:none;
+  }
+  .kicker{
+    font-family:'Space Mono',monospace;
+    color:var(--red);
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .kicker::before{content:"";width:28px;height:2px;background:var(--red);display:inline-block;}
+  .hero-title{
+    font-size:clamp(52px,11vw,108px);
+    color:var(--white);
+  }
+  .hero-title .red{color:var(--red);}
+  .hero-sub{
+    font-family:'Work Sans',sans-serif;
+    font-weight:400;
+    font-size:clamp(17px,2.2vw,21px);
+    color:#C9C4BB;
+    margin-top:26px;
+    max-width:520px;
+  }
+  .hero-tag{
+    display:inline-block;
+    margin-top:18px;
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    background:var(--red);
+    color:var(--white);
+    padding:6px 14px;
+    letter-spacing:1px;
+  }
+  .cta-row{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--white);
+    font-family:'Bebas Neue',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    font-size:17px;
+    padding:17px 34px;
+    text-decoration:none;
+    border:2px solid var(--red);
+    transition:all .2s ease;
+  }
+  .btn:hover{background:transparent;color:var(--red);}
+  .btn-outline{
+    background:transparent;
+    color:var(--white);
+    border:2px solid #444;
+  }
+  .btn-outline:hover{border-color:var(--white);}
+  .hero-note{
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;
+    color:#7A7568;
+    margin-top:16px;
+  }
+
+  /* ---------- SECTION GENERICS ---------- */
+  section{padding:76px 0;}
+  .section-label{
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    color:var(--red);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(30px,5vw,46px);
+    margin-bottom:22px;
+  }
+  .lead{
+    font-size:19px;
+    color:var(--black);
+    max-width:680px;
+  }
+  .muted{color:var(--grey);}
+
+  /* ---------- BUGIA / PROBLEMA ---------- */
+  .problem{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .problem-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:36px;
+  }
+  @media(max-width:720px){.problem-grid{grid-template-columns:1fr;}}
+  .problem-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:28px;
+  }
+  .problem-card .num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:15px;
+    color:var(--red);
+    margin-bottom:10px;
+  }
+  .problem-card p{margin:0;color:var(--grey);font-size:15.5px;}
+  .problem-card strong{color:var(--black);}
+
+  /* ---------- TABELLA CONFRONTO (signature element) ---------- */
+  .compare{
+    margin-top:44px;
+    border:2px solid var(--black);
+  }
+  .compare-head{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .compare-head div{
+    font-family:'Bebas Neue',sans-serif;
+    text-align:center;
+    padding:16px 10px;
+    font-size:clamp(15px,2.4vw,20px);
+    letter-spacing:0.5px;
+  }
+  .compare-head .left{background:var(--black);color:#B9B4AA;}
+  .compare-head .right{background:var(--red);color:var(--white);}
+  .compare-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--line);
+  }
+  .compare-row div{
+    padding:16px 18px;
+    font-size:15px;
+  }
+  .compare-row .left{color:var(--grey);border-right:1px solid var(--line);background:#FBFAF8;}
+  .compare-row .right{color:var(--black);font-weight:600;background:var(--white);}
+
+  /* ---------- INDICE ---------- */
+  .indice{background:var(--black);color:var(--white);}
+  .indice .section-title{color:var(--white);}
+  .indice .lead{color:#B9B4AA;}
+  .chapters{margin-top:44px;}
+  .chapter{
+    border-bottom:1px solid #2A2A2A;
+    padding:26px 0;
+    display:grid;
+    grid-template-columns:70px 1fr auto;
+    gap:18px;
+    align-items:baseline;
+  }
+  @media(max-width:600px){
+    .chapter{grid-template-columns:44px 1fr;}
+    .chapter .pages{display:none;}
+  }
+  .chapter:first-child{border-top:1px solid #2A2A2A;}
+  .chapter .cnum{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:34px;
+    color:var(--red);
+    line-height:1;
+  }
+  .chapter .ctitle{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(18px,3vw,24px);
+    text-transform:uppercase;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .chapter .csub{
+    font-family:'Work Sans',sans-serif;
+    font-size:14px;
+    color:#8A857A;
+    line-height:1.5;
+  }
+  .chapter .pages{
+    font-family:'Space Mono',monospace;
+    font-size:13px;
+    color:#6D685E;
+    white-space:nowrap;
+  }
+
+  /* ---------- COSA OTTIENI ---------- */
+  .features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:var(--line);
+    margin-top:40px;
+    border:1px solid var(--line);
+  }
+  @media(max-width:720px){.features{grid-template-columns:1fr;}}
+  .feature{background:var(--white);padding:30px 26px;}
+  .feature .ficon{
+    font-family:'Bebas Neue',sans-serif;
+    color:var(--red);
+    font-size:26px;
+    margin-bottom:14px;
+  }
+  .feature h3{
+    font-family:'Work Sans',sans-serif;
+    font-weight:700;
+    text-transform:none;
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+  .feature p{font-size:14.5px;color:var(--grey);margin:0;}
+
+  /* ---------- PIANO 30 GIORNI STRIP ---------- */
+  .strip{
+    background:var(--red);
+    color:var(--white);
+    padding:44px 0;
+  }
+  .strip-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .strip h2{font-size:clamp(24px,4vw,32px);max-width:480px;}
+  .strip p{margin:10px 0 0;color:#F3D2D3;font-size:15px;max-width:460px;}
+
+  /* ---------- PREZZO / ACQUISTO ---------- */
+  .buy{background:var(--cream);border-top:1px solid var(--line);}
+  .buy-box{
+    background:var(--white);
+    border:2px solid var(--black);
+    margin-top:40px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  @media(max-width:720px){.buy-box{grid-template-columns:1fr;}}
+  .buy-left{
+    padding:40px 36px;
+    border-right:2px solid var(--black);
+  }
+  @media(max-width:720px){.buy-left{border-right:none;border-bottom:2px solid var(--black);}}
+  .buy-right{
+    padding:40px 36px;
+    background:var(--black);
+    color:var(--white);
+  }
+  .price{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:52px;
+    color:var(--red);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .price .old{
+    font-family:'Space Mono',monospace;
+    font-size:20px;
+    color:var(--grey);
+    text-decoration:line-through;
+  }
+  .buy-left ul{list-style:none;margin:24px 0 0;padding:0;}
+  .buy-left li{
+    padding:9px 0;
+    border-top:1px solid var(--line);
+    font-size:15px;
+    display:flex;
+    gap:10px;
+  }
+  .buy-left li:first-child{border-top:none;}
+  .buy-left li::before{content:"—";color:var(--red);font-weight:700;}
+
+  .step{margin-bottom:22px;}
+  .step:last-child{margin-bottom:0;}
+  .step .stitle{
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;
+    color:var(--red);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .iban-box{
+    background:#1F1F1F;
+    border:1px dashed #4A4A4A;
+    padding:16px 18px;
+    font-family:'Space Mono',monospace;
+    font-size:15px;
+    color:#F0EDE7;
+    margin-top:8px;
+    word-break:break-all;
+  }
+  .iban-box .label{display:block;font-size:11px;color:#8A857A;margin-bottom:4px;letter-spacing:1px;}
+  .email-box{
+    background:var(--red);
+    padding:14px 18px;
+    font-family:'Space Mono',monospace;
+    font-size:14.5px;
+    margin-top:8px;
+    color:var(--white);
+  }
+  .buy-right p.small{font-size:13px;color:#9A9488;margin-top:18px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{
+    border-top:1px solid var(--line);
+    padding:22px 0;
+  }
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-item h3{
+    font-family:'Work Sans',sans-serif;
+    font-weight:700;
+    text-transform:none;
+    font-size:16.5px;
+    margin-bottom:8px;
+  }
+  .faq-item p{color:var(--grey);font-size:15px;margin:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--black);
+    color:#7A7568;
+    text-align:center;
+    padding:36px 0;
+    font-family:'Space Mono',monospace;
+    font-size:12.5px;
+  }
+  footer .fred{color:var(--red);}
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Piano d'azione 30 giorni · Ebook</div>
+      <h1 class="hero-title">CAPIRE<br><span class="red">LE DONNE</span></h1>
+      <p class="hero-sub">Non un manuale di trucchi da seduttore. Un percorso per diventare l'uomo che non ha più bisogno di manuali — e che per questo diventa impossibile da ignorare.</p>
+      <span class="hero-tag">La verità che nessuno ti ha mai detto</span>
+      <div class="cta-row">
+        <a href="#acquista" class="btn">Ottieni l'ebook ora</a>
+        <a href="#indice" class="btn btn-outline">Guarda l'indice</a>
+      </div>
+      <div class="hero-note">7 capitoli · esercizi pratici in ogni capitolo · piano operativo di 30 giorni</div>
+    </div>
+  </header>
+
+  <!-- PROBLEMA -->
+  <section class="problem">
+    <div class="wrap">
+      <div class="section-label">Il problema</div>
+      <h2 class="section-title">Il mercato della seduzione<br>ti ha mentito per anni</h2>
+      <p class="lead muted">Ti ha venduto l'illusione che le donne siano un enigma da risolvere con la frase giusta o il messaggio calcolato al minuto. Non è un problema di tattiche. È un problema di chi sei quando nessuno ti guarda.</p>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="num">01</div>
+          <p><strong>Vivi in funzione delle sue reazioni.</strong> Ti chiedi "perché non ha risposto" invece di costruire la tua direzione — e diventi un satellite emotivo, non un uomo centrato.</p>
+        </div>
+        <div class="problem-card">
+          <div class="num">02</div>
+          <p><strong>Confondi bellezza con valore.</strong> Investi tempo ed energie su chi cattura lo sguardo, senza guardare mai carattere, integrità e stabilità emotiva.</p>
+        </div>
+        <div class="problem-card">
+          <div class="num">03</div>
+          <p><strong>Non sai gestire il rifiuto.</strong> Ogni provocazione ti fa esplodere o ti fa sparire — e la reattività è la cosa meno attraente per una donna di valore.</p>
+        </div>
+        <div class="problem-card">
+          <div class="num">04</div>
+          <p><strong>Ti sei sciolto nella coppia.</strong> Hai smesso di coltivare i tuoi spazi, la tua missione, i tuoi amici — e sei diventato prevedibile, poi invisibile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDICE -->
+  <section class="indice" id="indice">
+    <div class="wrap">
+      <div class="section-label">Cosa troverai dentro</div>
+      <h2 class="section-title">Indice</h2>
+      <p class="lead">7 capitoli. Ogni capitolo si chiude con esercizi pratici scritti — niente teoria fine a sé stessa.</p>
+
+      <div class="chapters">
+        <div class="chapter">
+          <div class="cnum">01</div>
+          <div>
+            <div class="ctitle">La grande bugia</div>
+            <div class="csub">L'illusione del manuale d'istruzioni · la trappola del focus esterno · la legge dello specchio · fare la vittima</div>
+          </div>
+          <div class="pages">pag 1–11</div>
+        </div>
+        <div class="chapter">
+          <div class="cnum">02</div>
+          <div>
+            <div class="ctitle">Il grande pilastro</div>
+            <div class="csub">Chi sei quando nessuno ti guarda · la missione · il virus della neediness · l'arte di bastarsi da soli</div>
+          </div>
+          <div class="pages">pag 12–20</div>
+        </div>
+        <div class="chapter">
+          <div class="cnum">03</div>
+          <div>
+            <div class="ctitle">L'intelligenza emotiva e la gestione del conflitto</div>
+            <div class="csub">Diventare la roccia nella tempesta · il concetto di "Centro" · assertività vs aggressività e passività · la regola del 90%</div>
+          </div>
+          <div class="pages">pag 21–38</div>
+        </div>
+        <div class="chapter">
+          <div class="cnum">04</div>
+          <div>
+            <div class="ctitle">Decodificare l'alto valore</div>
+            <div class="csub">Non è tutto oro quel che luccica · i Red Flags da non ignorare</div>
+          </div>
+          <div class="pages">pag 39–48</div>
+        </div>
+        <div class="chapter">
+          <div class="cnum">05</div>
+          <div>
+            <div class="ctitle">L'arte della selezione</div>
+            <div class="csub">Il potere di dire "No" · comunicare gli standard con l'azione, non le parole</div>
+          </div>
+          <div class="pages">pag 49–58</div>
+        </div>
+        <div class="chapter">
+          <div class="cnum">06</div>
+          <div>
+            <div class="ctitle">La dinamica di coppia matura</div>
+            <div class="csub">La sinergia del valore · la trappola della simbiosi · mantenere la polarità</div>
+          </div>
+          <div class="pages">pag 59–69</div>
+        </div>
+        <div class="chapter">
+          <div class="cnum">07</div>
+          <div>
+            <div class="ctitle">Piano d'azione in 30 giorni</div>
+            <div class="csub">Il detox ambientale · i tre pilastri quotidiani · tabella di marcia settimana per settimana · il giuramento finale</div>
+          </div>
+          <div class="pages">pag 70–82</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COSA OTTIENI -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">Il metodo</div>
+      <h2 class="section-title">Non teoria. Un protocollo.</h2>
+      <p class="lead muted">Ogni capitolo finisce con esercizi scritti pensati per essere fatti, non solo letti.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ficon">01</div>
+          <h3>Esercizi in ogni capitolo</h3>
+          <p>Test dello specchio, mappa dei confini violati, protocollo d'emergenza "Roccia" — da fare con carta e penna, non da scorrere.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon">02</div>
+          <h3>Piano operativo di 30 giorni</h3>
+          <p>Detox ambientale, tre pilastri quotidiani (missione, corpo, digiuno della reattività) e tabella di marcia settimana per settimana.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon">03</div>
+          <h3>Linguaggio diretto, zero fuffa</h3>
+          <p>Niente frasi ad effetto da copiare in chat. Solo i meccanismi reali di maturità, valore e stabilità emotiva.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP 30 GIORNI -->
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>
+        <h2>Tra 30 giorni non riconoscerai l'uomo che eri oggi.</h2>
+        <p>Inizierai ad attirare donne di valore in modo automatico</p>
+      </div>
+      <a href="#acquista" class="btn" style="background:var(--black);border-color:var(--black);">Inizia oggi</a>
+    </div>
+  </div>
+
+  <!-- ACQUISTO -->
+  <section class="buy" id="acquista">
+    <div class="wrap">
+      <div class="section-label">Come ottenerlo</div>
+      <h2 class="section-title">Ricevi l'ebook oggi</h2>
+      <p class="lead muted">Pagamento tramite bonifico. Ricevi il file in PDF direttamente via email dopo la conferma del versamento.</p>
+
+      <div class="buy-box">
+        <div class="buy-left">
+          <div class="price">€27<span class="old">€47</span></div>
+          <p class="muted" style="margin-top:8px;font-size:14px;">Pagamento unico. Nessun abbonamento.</p>
+          <ul>
+            <li>Ebook completo in PDF — 7 capitoli, 82 pagine</li>
+            <li>Tutti gli esercizi pratici da compilare</li>
+            <li>Piano d'azione 30 giorni con tabella di marcia settimanale</li>
+            <li>Consegna via email dopo il pagamento</li>
+          </ul>
+        </div>
+        <div class="buy-right">
+          <div class="step">
+            <div class="stitle">Passo 1</div>
+            <div>Effettua un bonifico di <strong>€27</strong> alle coordinate seguenti:</div>
+            <div class="iban-box">
+              <span class="label">IBAN</span>
+              IT53F0366901600210686068932
+            </div>
+          </div>
+          <div class="step">
+            <div class="stitle">Passo 2</div>
+            <div>Invia una email con la ricevuta del bonifico e il tuo nome a:</div>
+            <div class="email-box">infocapireledonne@gmail.com</div>
+          </div>
+          <div class="step">
+            <div class="stitle">Passo 3</div>
+            <div>Riceverai l'ebook in PDF nella tua casella email entro 24 ore dalla verifica del pagamento.</div>
+          </div>
+          <p class="small">Causale consigliata: "Ebook Capire le Donne + il tuo nome"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="section-label">Domande frequenti</div>
+      <h2 class="section-title">FAQ</h2>
+
+      <div class="faq-item">
+        <h3>In che formato ricevo l'ebook?</h3>
+        <p>In PDF, leggibile da smartphone, tablet o computer, inviato via email dopo la verifica del bonifico.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Quanto tempo serve per riceverlo dopo il pagamento?</h3>
+        <p>Di norma entro 24 ore dalla verifica del bonifico e dalla ricezione dell'email con la ricevuta.</p>
+      </div>
+      <div class="faq-item">
+        <h3>È adatto anche a chi è già in una relazione?</h3>
+        <p>Sì. I capitoli sono pensati anche per chi è già in coppia e vuole mantenere polarità e attrazione nel tempo.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Cosa faccio se non ricevo l'ebook?</h3>
+        <p>Scrivi a infocapireledonne@gmail.com indicando data e importo del bonifico: verrà verificato manualmente.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      CAPIRE <span class="fred">LE DONNE</span> — La verità che nessuno ti ha mai detto<br>
+      Per domande scrivi a infocapireledonne@gmail.com
+    </div>
+  </footer>
+
+</body>
+</html>
